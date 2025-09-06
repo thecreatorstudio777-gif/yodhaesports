@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yodha Esports</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #0d0d0d;
+      color: #f4f4f4;
+    }
+    header {
+      background: #111;
+      padding: 20px;
+      text-align: center;
+      border-bottom: 3px solid #ff0000;
+    }
+    header h1 {
+      margin: 0;
+      color: #ff0000;
+      font-size: 2.5rem;
+    }
+    header p {
+      margin: 5px 0 0;
+      font-size: 1.2rem;
+      color: #aaa;
+    }
+    .container {
+      padding: 40px;
+      max-width: 900px;
+      margin: auto;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 20px 0;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      background: #1a1a1a;
+      margin: 8px 0;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+      font-size: 1.1rem;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #111;
+      border-top: 3px solid #ff0000;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Yodha Esports</h1>
+    <p>Warriors of the Gaming World ⚔️</p>
+  </header>
+
+  <div class="container">
+    <h2>Search Players & Games</h2>
+    <input type="text" id="searchBox" placeholder="Search players, teams, or games...">
+
+    <ul id="itemsList">
+      <li>Player1 - Sniper</li>
+      <li>Player2 - Strategist</li>
+      <li>Player3 - Assault</li>
+      <li>Team Alpha</li>
+      <li>Team Shadow</li>
+      <li>Valorant</li>
+      <li>BGMI</li>
+      <li>Call of Duty</li>
+      <li>Free Fire</li>
+      <li>CS:GO</li>
+    </ul>
+  </div>
+
+  <footer>
+    <p>© 2025 Yodha Esports | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    const searchBox = document.getElementById("searchBox");
+    const itemsList = document.getElementById("itemsList");
+    const items = itemsList.getElementsByTagName("li");
+
+    searchBox.addEventListener("keyup", function() {
+      const filter = searchBox.value.toLowerCase();
+      for (let i = 0; i < items.length; i++) {
+        let text = items[i].textContent || items[i].innerText;
+        if (text.toLowerCase().includes(filter)) {
+          items[i].style.display = "";
+        } else {
+          items[i].style.display = "none";
+        }
+      }
+    });
+  </script>
+</body>
+</html>
